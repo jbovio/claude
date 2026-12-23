@@ -1,0 +1,1 @@
+- [Git identity: personal, not work](git-identity-personal-vs-work.md) — RemnantsOfWar uses jbovio001@gmail.com + github.com/jbovio; never Steamroller

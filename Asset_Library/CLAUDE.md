@@ -10,10 +10,10 @@ If something here disagrees with the live repo, the repo wins.
 - `CLAUDE_md/steamroller_packages_CLAUDE.md` — main project guide (copy of
   `D:\steamroller_pipeline\packages\steamroller\CLAUDE.md`). Read this first.
 - `CLAUDE_md/Steamroller_code_CLAUDE.md` — guide for `OneDrive\Documents\Steamroller_code`.
-- `memory/` — Claude auto-memory, one folder per original project:
-  - `steamroller_code/` — newest (Aug–Dec 2026): workflow rules, test harness, Nextcloud, assemblies scope.
-  - `srs_database/` — SRS database overview, schema/migrations, shot/sequence tracks, USD tools.
-  - `jbovio_claude/` — oldest (Jun–Aug 2026): design history of each branch (look, light, rig, motion, assemblies...).
+- Memory lives at the repo root, `../memory/<project>/` (see `../README.md`). For this project:
+  - `C--Users-jbovi-OneDrive-Documents-Steamroller-code` — newest (Aug–Dec 2026): workflow rules, test harness, Nextcloud, assemblies scope.
+  - `C--Users-jbovi-Documents-jbovio-claude-SRS-database` — SRS database overview, schema/migrations, shot/sequence tracks, USD tools.
+  - `C--Users-jbovi-Documents-jbovio-claude` — oldest (Jun–Aug 2026): design history of each branch (look, light, rig, motion, assemblies...).
   Each folder has a `MEMORY.md` index. Older entries may be stale (e.g. "pending migration").
 - `docs/` — copies of the official docs:
   - `api_database/` (from `api_database/docs`, incl. `ops/` guides)
@@ -22,11 +22,10 @@ If something here disagrees with the live repo, the repo wins.
 
 ## Updating
 
-Run `.\sync_context.ps1` (copy only), `-Commit` (copy + commit) or `-Commit -Push`.
-It mirrors the memory folders and docs listed in `$Mirrors`, copies the CLAUDE.md files,
-and refuses to commit if it finds something that looks like a secret.
+Run `..\sync.ps1` from the repo root. `sync_context.ps1` here only refreshes
+`docs/` and `CLAUDE_md/` (sources listed in its `$Mirrors` / `$Files`).
 
-This repo uses the **personal** git identity (jbovio001@gmail.com, personal GitHub).
+The repo uses the **personal** git identity (jbovio001@gmail.com, personal GitHub).
 Work code repos keep the office git; never mix them.
 
 ## Key working rules (from memory)
