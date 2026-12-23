@@ -20,6 +20,15 @@ If something here disagrees with the live repo, the repo wins.
   - `asset_library/` (from `asset_library/9.9.99_dev/docs`)
   - `client_database/` (from `client_database/9.9.99_dev/docs`)
 
+## Updating
+
+Run `.\sync_context.ps1` (copy only), `-Commit` (copy + commit) or `-Commit -Push`.
+It mirrors the memory folders and docs listed in `$Mirrors`, copies the CLAUDE.md files,
+and refuses to commit if it finds something that looks like a secret.
+
+This repo uses the **personal** git identity (jbovio001@gmail.com, personal GitHub).
+Work code repos keep the office git; never mix them.
+
 ## Key working rules (from memory)
 
 - Never run migrations/Docker against the real DB: hand the user the SQL/commands.

@@ -12,4 +12,5 @@
 - [asset_library in built-in browser](asset-library-test-in-builtin-browser.md) — run the real UI vs sandbox without a DCC; Maya QtWebEngine JS cache gotcha
 - [Assemblies scope decisions](assemblies-scope-decisions.md) — no artist publish tool, previews by hand for dev only, no server previews
 - [Commit messages without co-author](commit-messages-no-coauthor.md) — omit the Claude Co-Authored-By line (office uses Copilot)
+- [Claude context archive on personal git](claude-context-archive-personal-git.md) — Documents\cloude\Asset_Library + sync_context.ps1; personal GitHub, work repos stay office git
 - [Nextcloud download plan decisions](nextcloud-download-plan-decisions.md) — Nextcloud = source, on-demand download only, client_nextcloud owned by another dev (no edits), VFS mode on this PC
