@@ -1,0 +1,24 @@
+# Memory Index
+
+- [Steamroller Asset Database Architecture](project_architecture.md) — Three-repo structure (api/client/core), DB schema hierarchy, Rez packaging, Docker setup
+- [Step Layer Migration](step_layer_migration.md) — New asset.step level (model/look/rig); SQL done & applied 2026-06-22, application code still pending (phase 2)
+- [Runs Docker/DB Himself](runs-docker-db-himself.md) — User runs Docker & DB commands himself; assistant should hand over commands, not execute them
+- [Prefers AssetSummary Facade](prefers-assetsummary-facade.md) — Navigation examples should use the AssetSummary object-query facade, not raw entity clients
+- [Variant Version Composition](variant-version-composition.md) — Carry-forward snapshot linking model_version + look_version to each variant_version (schema 002, publish_service, client)
+- [Look/Texture Hierarchy](look_texture_hierarchy.md) — Look branch deepened to 4 levels (look→look_variant→look_representation→texture) w/ carry-forward _link composition; migration 004 + server Fase 2 done 2026-06-24, client pending
+- [Version-Project Link](version_project_link.md) — published_project_id NOT NULL FK on all 7 version tables so adopted assets attribute new versions to new project; IMPLEMENTED 2026-06-29 (migration 005 + repos + publish_service + publish_textures project_id + examples), pending user recreate+republish
+- [Reference Data Seed](reference_data_seed.md) — seed_reference_data.sql captures user/project/asset_type/library rows that DB recreate wipes; run after recreate
+- [Asset Library Tool](asset_library_tool.md) — Browser/DCC asset library (web UI + multi-DCC bridge) + new GET /asset-database/library/assets read-model; built 2026-06-29, placeholders for tags/dept/thumb/deps
+- [Variant Summary Endpoint](variant_summary_endpoint.md) — New GET /asset-database/summary/<asset>/<variant> read-model: whole latest-version tree (+resources) in one call; server built 2026-06-30, client+test+nu.py pending
+- [PyQt6 WebEngine Package](pyqt6_webengine_package.md) — New rez PyQt6 6.0.0 pkg (=PyQt6 6.5.2/Qt 6.5.2, capped by Python 3.7.9) for asset_library standalone QWebEngine; code adapted, wheels pending vendor
+- [Model/Look Compatibility](model_look_compatibility.md) — v2: DIRECT version<->version link tables (model_look, look_texture) w/ auto-seed + carry-forward; migration 003 replaces 002 groups, done 2026-07-06, pending user migration+rebuild
+- [Reset Database Endpoint](reset_database_endpoint.md) — POST /admin/reset-test-data + client examples/RESET_DATABASE.py; HTTP twin of reset_test_data.sql, built 2026-07-06
+- [Assembly System](assembly_system.md) — v7 2026-07-28: item pinnea variant_version del miembro + LOOKSETS con look Y representación (hero/proxy) por selección, todo guardado contra snapshot; migraciones 004-007, server+cliente hechos, user migración+rebuild pending; nested assemblies diseñado sin construir
+- [Rig Branch](rig_branch.md) — Minimal rig branch (rig→rig_version, 1:1 variant, no reps) + variant_version_rig_version_link + optional rig on assembly items; migration 007 + publish_rig built 2026-07-07, user apply pending
+- [Published Library Tracking](published_library_tracking.md) — published_library_id NOT NULL en las 10 tablas de versión (migración 008) + ledger GET /libraries/<id>/published-versions; publicar ahora exige librería; built 2026-07-08, user migration pending
+- [Migrations Consolidated 2026-07-10](migrations_consolidated_2026-07-10.md) — 001-008 squashed en un solo 001_baseline.sql; archivo _archive_pre_consolidation_2026-07-10; delete_asset_cascade ahora borra la rama rig; próxima migración = 002
+- [Library-Scoped Asset Identity](library_scoped_asset_identity.md) — Identidad = (library, name) IMPLEMENTADO 2026-07-14: migración 002 + baseline, rutas anidadas /libraries/<lib>/assets/<asset>, AssetSummary(asset, library), paths con librería; pendiente user migración+rebuild
+- [Repos Moved to D: Drive](repos_moved_to_d_drive.md) — D:\steamroller_pipeline es la copia viva desde 2026-07-24; C: quedó stale; gotchas six/Py3.12 y rescate de fuentes desde .pyc
+- [Motion Track](motion_track.md) — Track motion hermano de variant (asset y assembly), plano motion→motion_version + pin opcional de procedencia; migración 008 + server + cliente HECHOS 2026-07-31, user migración+rebuild pending
+- [Database Examples Package](database_examples_package.md) — Nuevo paquete rez database_examples con los ejemplos del API (sacados de client_database); namespace cosido con pkgutil.extend_path; revisado y arreglado 2026-08-06
+- [Light Branch](light_branch.md) — Rama light (light→light_variant, espejo de los 2 niveles superiores de look) + carry-forward + compat model↔light + publish_light + facade lights; migración 003 built 2026-07-16, user migración+rebuild pending

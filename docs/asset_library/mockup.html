@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Asset Library — design mockup</title>
+<style>
+  :root{
+    --bg:#131419;--surface:#1a1c23;--surface-2:#22242d;--raised:#2a2c37;
+    --hair:#33353f;--hair-soft:#2a2c34;--txt:#e7e8ec;--txt-2:#9a9da9;--txt-3:#6b6e7a;
+    --accent:#ff9d3c;--accent-dim:#7a4d1f;--ok:#62c08a;--review:#f0b429;--wip:#5b9bd5;--dep:#6b6e7a;
+    --radius:8px;--ui:'Inter','Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--txt);font-family:var(--ui);font-size:13px;line-height:1.45;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  .mono{font-family:var(--mono)}
+  .muted{color:var(--txt-3)}
+  h3.rail{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);margin:0 0 9px;font-weight:600}
+
+  .topbar{display:flex;align-items:center;gap:16px;height:52px;flex:0 0 auto;padding:0 16px;border-bottom:1px solid var(--hair);background:var(--surface)}
+  .wordmark .mark{font-weight:700;font-size:15px}.wordmark .mark span{color:var(--accent)}
+  .wordmark .sub{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3);margin-left:8px}
+  .search{position:relative;flex:1 1 auto;max-width:560px}
+  .search input{width:100%;height:34px;padding:0 12px 0 34px;background:var(--bg);border:1px solid var(--hair);border-radius:var(--radius);color:var(--txt);font-family:inherit;font-size:13px}
+  .search .ic{position:absolute;left:11px;top:8px;color:var(--txt-3)}
+  .search .ops{position:absolute;right:8px;top:8px;display:flex;gap:5px}
+  .op{font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--surface-2);border:1px solid var(--accent-dim);border-radius:4px;padding:2px 6px}
+  .pill{margin-left:auto;display:flex;align-items:center;gap:9px;height:34px;padding:0 12px;border:1px solid var(--hair);border-radius:var(--radius);background:var(--surface-2)}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .pill .host{font-size:12px;font-weight:600}.pill .scene{font-family:var(--mono);font-size:10px;color:var(--txt-2)}
+
+  .body{flex:1 1 auto;display:flex;min-height:0}
+
+  .rail{flex:0 0 232px;width:232px;border-right:1px solid var(--hair);background:var(--surface);overflow-y:auto;padding:14px 14px}
+  .group{margin-bottom:20px}
+  .quick{display:flex;gap:7px;margin-bottom:18px}
+  .qchip{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:30px;border:1px solid var(--hair);border-radius:7px;background:var(--surface-2);color:var(--txt-2);font-size:12px}
+  .qchip.on{border-color:var(--accent);color:var(--accent)}
+  select.rl{width:100%;height:30px;background:var(--surface-2);border:1px solid var(--hair);color:var(--txt);border-radius:6px;padding:0 8px;font-family:inherit;font-size:12px}
+  .sv{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:6px;color:var(--txt-2)}
+  .sv .star{color:var(--accent)}.sv .x{margin-left:auto;color:var(--txt-3)}
+  .opt{display:flex;align-items:center;gap:9px;padding:4px 6px;border-radius:6px;color:var(--txt-2)}
+  .cb{width:14px;height:14px;border:1.5px solid var(--hair);border-radius:4px;background:var(--bg);flex:0 0 auto}
+  .cb.k{background:var(--accent);border-color:var(--accent);position:relative}
+  .cb.k::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid var(--bg);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .opt .nm{flex:1}.opt .ct{font-family:var(--mono);font-size:11px;color:var(--txt-3)}
+  .sw{width:8px;height:8px;border-radius:2px}
+  .soon{font-size:10px;color:var(--txt-3);font-style:italic}
+
+  .main{flex:1 1 auto;display:flex;flex-direction:column;min-width:0}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--hair-soft)}
+  .toolbar .cnt{font-size:12px;color:var(--txt-2)}.toolbar .cnt b{color:var(--txt)}
+  .toolbar .right{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--txt-2)}
+  .toolbar select{background:var(--surface-2);border:1px solid var(--hair);color:var(--txt);border-radius:6px;padding:4px 8px;font-family:inherit;font-size:12px}
+  .filterbar{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--hair-soft);background:var(--surface)}
+  .filterbar .fbl{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);font-weight:600;margin-right:2px}
+  .fchip{display:flex;align-items:center;gap:7px;font-size:12px;background:var(--surface-2);border:1px solid var(--hair);border-radius:20px;padding:4px 6px 4px 11px;color:var(--txt)}
+  .fchip .k{color:var(--txt-3)}
+  .fchip .x{width:16px;height:16px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--txt-3);cursor:pointer}
+  .fchip .x:hover{background:var(--raised);color:var(--txt)}
+  .fclear{margin-left:auto;font-size:12px;color:var(--txt-3);background:none;border:none;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .rtok{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .rtok .t{display:flex;align-items:center;gap:6px;font-size:11.5px;background:var(--surface-2);border:1px solid var(--accent-dim);border-radius:14px;padding:3px 5px 3px 10px;color:var(--txt)}
+  .rtok .t .x{width:15px;height:15px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--txt-3);cursor:pointer}
+  .rtok .t .x:hover{background:var(--raised);color:var(--txt)}
+  .gridwrap{flex:1 1 auto;overflow-y:auto;padding:16px 18px}
+  .ghead{display:flex;align-items:center;gap:8px;margin:2px 0 12px;color:var(--txt-2);font-size:12px;font-weight:600}
+  .ghead .c{font-family:var(--mono);color:var(--txt-3);font-weight:400}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--hair-soft);border-radius:8px;overflow:hidden;position:relative}
+  .card.sel{border-color:var(--accent)}
+  .thumb{aspect-ratio:4/3;position:relative;background:#0e0f13}
+  .thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--txt-3);font-size:22px}
+  .badges{position:absolute;top:7px;left:7px;display:flex;gap:5px}
+  .ver{font-family:var(--mono);font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(10,11,15,.78)}
+  .stat{position:absolute;top:7px;right:7px;display:flex;align-items:center;gap:5px;font-size:10px;padding:2px 7px;border-radius:20px;background:rgba(10,11,15,.78)}
+  .stat .d{width:6px;height:6px;border-radius:50%}
+  .tbadge{position:absolute;bottom:7px;left:7px;font-size:10px;color:var(--txt-2);background:rgba(10,11,15,.7);border-radius:4px;padding:1px 6px}
+  .meta{padding:9px 10px}.meta .nm{font-weight:600;font-size:12.5px}
+  .meta .sub{display:flex;justify-content:space-between;margin-top:3px;color:var(--txt-3);font-size:11px;text-transform:capitalize}
+
+  .drawer{flex:0 0 404px;width:404px;border-left:1px solid var(--hair);background:var(--surface);display:flex;flex-direction:column;min-height:0}
+  .dbody{flex:1 1 auto;overflow-y:auto;padding:16px}
+  .preview{aspect-ratio:16/10;border-radius:8px;background:linear-gradient(135deg,#2f5246,#1d3329);position:relative;border:1px solid var(--hair);overflow:hidden}
+  .preview .lbl{position:absolute;top:8px;left:8px;font-size:10px;color:var(--txt-2);background:rgba(10,11,15,.6);border-radius:4px;padding:2px 7px}
+  .scrub{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+  .scrub i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}.scrub i.on{background:var(--accent)}
+  .dtitle{font-size:18px;font-weight:700;margin-top:14px}
+  .dsub{display:flex;gap:9px;margin-top:6px;color:var(--txt-2);font-size:12px;align-items:center;flex-wrap:wrap}
+  .dsub .p{display:flex;align-items:center;gap:5px;text-transform:capitalize}.dsub .p .d{width:7px;height:7px;border-radius:50%}
+  .sect{margin-top:20px}.sect h4{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--txt-3);margin-bottom:9px;font-weight:600}
+
+  .tree .row{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px}
+  .tree .row:hover{background:var(--surface-2)}
+  .tree .row .chev{width:12px;color:var(--txt-3);text-align:center}
+  .tree .row .ico{color:var(--txt-3)}
+  .tree .row .t{flex:1;font-size:12.5px}
+  .tree .row .t small{color:var(--txt-3);font-weight:400}
+  .tree .row .go{color:var(--accent);font-size:11px;border:1px solid var(--accent-dim);border-radius:5px;padding:2px 7px;background:var(--surface-2)}
+  .lvl1,.lvl2{margin-left:14px;border-left:1px solid var(--hair-soft)}
+  .lods{display:flex;gap:6px;margin:2px 0 6px 34px}
+  .lod{font-family:var(--mono);font-size:10px;color:var(--txt-2);border:1px solid var(--hair);border-radius:5px;padding:2px 7px}
+  .lod.on{border-color:var(--accent);color:var(--accent)}
+  .asset-row{background:var(--surface-2);border:1px solid var(--hair);border-radius:7px;padding:8px 9px;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+  .asset-row .t{flex:1;font-weight:600}
+  .asset-row .go{background:var(--accent);color:#1a1206;border:none;border-radius:6px;padding:5px 10px;font-weight:600;font-size:11.5px}
+
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:12px}
+  .kv dt{color:var(--txt-3)}.kv dd{text-align:right;font-family:var(--mono);font-size:11.5px;word-break:break-all}
+
+  .vrow{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:6px}
+  .vrow:hover{background:var(--surface-2)}
+  .vrow .vtag{font-family:var(--mono);font-size:11px;color:var(--accent);min-width:40px}
+  .vrow .vc{flex:1;font-size:12px}.vrow .va{font-size:11px;color:var(--txt-3)}
+  .vlatest{font-size:9px;text-transform:uppercase;color:var(--ok);border:1px solid var(--ok);border-radius:4px;padding:1px 5px}
+  .cmpbar{margin-top:8px;display:flex;justify-content:flex-end}
+  .cmpbtn{font-size:12px;color:var(--accent);background:var(--surface-2);border:1px solid var(--accent-dim);border-radius:6px;padding:6px 12px}
+
+  .dactions{flex:0 0 auto;border-top:1px solid var(--hair);padding:14px 16px;background:var(--surface-2)}
+  .primary{width:100%;height:40px;background:var(--accent);color:#1a1206;border:none;border-radius:8px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .secrow{display:flex;gap:8px;margin-top:8px}
+  .secbtn{flex:1;height:34px;background:var(--raised);border:1px solid var(--hair);border-radius:6px;color:var(--txt);font-size:12px}
+  .hint{margin-top:9px;font-size:11px;color:var(--txt-3);text-align:center}
+  .tag-ph{font-size:10px;color:var(--txt-3);border:1px dashed var(--hair);border-radius:10px;padding:1px 8px}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wordmark"><span class="mark">Stage<span>.</span></span><span class="sub">Asset Library</span></div>
+  <div class="search">
+    <span class="ic">⌕</span>
+    <input placeholder="Search — try tag:hero  author:juan  type:prop">
+    <span class="ops"><span class="op">tag:</span><span class="op">author:</span><span class="op">type:</span></span>
+  </div>
+  <div class="pill"><span class="dot"></span><span><div class="host">Maya 2025</div><div class="scene">shot_010_anim.ma</div></span></div>
+</header>
+
+<div class="body">
+  <aside class="rail">
+    <div class="quick">
+      <div class="qchip on">★ Favorites</div>
+      <div class="qchip">◷ Recent</div>
+    </div>
+    <div class="group">
+      <h3 class="rail">Library</h3>
+      <select class="rl"><option>Add library…</option><option>environments</option><option>props</option><option>vehicles</option></select>
+      <div class="rtok">
+        <span class="t">steamroller <span class="x">×</span></span>
+        <span class="t">characters <span class="x">×</span></span>
+      </div>
+    </div>
+    <div class="group">
+      <h3 class="rail">Project</h3>
+      <select class="rl"><option>Add project…</option><option>shortfilm_A</option><option>steamroller</option></select>
+      <div class="rtok">
+        <span class="t">oliviaHightops <span class="x">×</span></span>
+      </div>
+    </div>
+    <div class="group">
+      <h3 class="rail">Group by</h3>
+      <select class="rl"><option>Library</option><option>Type</option><option>Department</option><option>Project</option><option>None</option></select>
+    </div>
+    <div class="group">
+      <h3 class="rail">Saved views</h3>
+      <div class="sv"><span class="star">★</span><span>Hero props</span><span class="x">×</span></div>
+      <div class="sv"><span class="star">★</span><span>My WIP looks</span><span class="x">×</span></div>
+      <div class="sv muted">+ Save current view</div>
+    </div>
+    <div class="group">
+      <h3 class="rail">Type</h3>
+      <div class="opt"><span class="cb k"></span><span class="nm">Asset</span><span class="ct">128</span></div>
+      <div class="opt"><span class="cb"></span><span class="nm">Prop</span><span class="ct">41</span></div>
+      <div class="opt"><span class="cb"></span><span class="nm">Character</span><span class="ct">18</span></div>
+    </div>
+    <div class="group">
+      <h3 class="rail">Status</h3>
+      <div class="opt"><span class="cb"></span><span class="sw" style="background:var(--ok)"></span><span class="nm">approved</span></div>
+      <div class="opt"><span class="cb"></span><span class="sw" style="background:var(--review)"></span><span class="nm">review</span></div>
+      <div class="opt"><span class="cb"></span><span class="sw" style="background:var(--wip)"></span><span class="nm">wip</span></div>
+    </div>
+    <div class="group">
+      <h3 class="rail">Department · Tags</h3>
+      <div class="soon">enabled with migration 008</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="cnt"><b>128</b> assets · <span class="muted">grouped by library</span></div>
+      <div class="right"><span>Sort <select><option>Most recent</option></select></span></div>
+    </div>
+    <div class="filterbar">
+      <span class="fbl">Filters</span>
+      <span class="fchip"><span class="k">Library:</span> steamroller <span class="x">×</span></span>
+      <span class="fchip"><span class="k">Library:</span> characters <span class="x">×</span></span>
+      <span class="fchip"><span class="k">Project:</span> oliviaHightops <span class="x">×</span></span>
+      <span class="fchip"><span class="k">Type:</span> Asset <span class="x">×</span></span>
+      <span class="fchip"><span class="k">Status:</span> approved <span class="x">×</span></span>
+      <button class="fclear">Clear all</button>
+    </div>
+    <div class="gridwrap">
+      <div class="ghead">▾ steamroller <span class="c">· 128</span></div>
+      <div class="grid">
+        <article class="card sel">
+          <div class="thumb" style="background:linear-gradient(135deg,#2f5246,#1d3329)">
+            <div class="badges"><span class="ver mono">v004</span></div>
+            <span class="stat"><span class="d" style="background:var(--dep)"></span>—</span>
+            <span class="tbadge">◷ turntable</span>
+          </div>
+          <div class="meta"><div class="nm">rockA</div><div class="sub"><span>asset</span><span>steamroller</span></div></div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="ph">▣</div><div class="badges"><span class="ver mono">v007</span></div><span class="stat"><span class="d" style="background:var(--ok)"></span>approved</span></div>
+          <div class="meta"><div class="nm">oak_tree_large</div><div class="sub"><span>environment</span><span>steamroller</span></div></div>
+        </article>
+        <article class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#5b3a5e,#3a2640)"><div class="badges"><span class="ver mono">v012</span></div><span class="stat"><span class="d" style="background:var(--review)"></span>review</span></div>
+          <div class="meta"><div class="nm">hero_robot_atlas</div><div class="sub"><span>character</span><span>steamroller</span></div></div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="ph">▣</div><div class="badges"><span class="ver mono">v003</span></div><span class="stat"><span class="d" style="background:var(--ok)"></span>approved</span></div>
+          <div class="meta"><div class="nm">crate_military_01</div><div class="sub"><span>prop</span><span>steamroller</span></div></div>
+        </article>
+        <article class="card">
+          <div class="thumb" style="background:linear-gradient(135deg,#5e4a2f,#3d301d)"><div class="badges"><span class="ver mono">v005</span></div><span class="stat"><span class="d" style="background:var(--ok)"></span>approved</span></div>
+          <div class="meta"><div class="nm">sci_fi_pistol</div><div class="sub"><span>prop</span><span>steamroller</span></div></div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="ph">▣</div><div class="badges"><span class="ver mono">v002</span></div><span class="stat"><span class="d" style="background:var(--wip)"></span>wip</span></div>
+          <div class="meta"><div class="nm">desert_dune_set</div><div class="sub"><span>set</span><span>steamroller</span></div></div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <aside class="drawer">
+    <div class="dbody">
+      <div class="preview">
+        <span class="lbl mono">v004 · turntable</span>
+        <div class="scrub"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="dtitle">rockA</div>
+      <div class="dsub">
+        <span class="p"><span class="d" style="background:var(--dep)"></span>—</span>
+        <span>·</span><span>asset</span><span>·</span><span>steamroller</span>
+        <span class="tag-ph">tags · 008</span>
+      </div>
+
+      <div class="sect">
+        <h4>Contents — pick what to bring</h4>
+        <div class="tree">
+          <div class="asset-row">
+            <span class="ico">◈</span><span class="t">rockA <small>· assembled latest</small></span>
+            <button class="go">Import ▸ Maya</button>
+          </div>
+          <div class="row"><span class="chev">▾</span><span class="ico">◔</span><span class="t">default <small>· variant</small></span><span class="go">import</span></div>
+          <div class="lvl1">
+            <div class="row"><span class="chev"></span><span class="t"><small>versions · v004 (latest), v003, v002, v001</small></span></div>
+            <div class="row"><span class="chev">▾</span><span class="t">representations</span></div>
+            <div class="lvl2">
+              <div class="row"><span class="chev"></span><span class="ico">▧</span><span class="t">model · hero</span><span class="go">import</span></div>
+              <div class="lods"><span class="lod on">LOD 0</span><span class="lod">LOD 1</span><span class="lod">LOD 2</span></div>
+              <div class="row"><span class="chev"></span><span class="ico">▧</span><span class="t">model · proxy</span><span class="go">import</span></div>
+              <div class="row"><span class="chev">▸</span><span class="ico">✦</span><span class="t">look · default <small>· hero, proxy…</small></span></div>
+            </div>
+          </div>
+          <div class="row"><span class="chev">▸</span><span class="ico">◔</span><span class="t">red <small>· variant</small></span><span class="go">import</span></div>
+        </div>
+      </div>
+
+      <div class="sect">
+        <h4>Details</h4>
+        <dl class="kv">
+          <dt>Author</dt><dd>Juan Bovio</dd>
+          <dt>Project</dt><dd>steamroller</dd>
+          <dt>Published in</dt><dd>steamroller</dd>
+          <dt>Updated</dt><dd>2026-06-29</dd>
+          <dt>Size</dt><dd>48.2 MB</dd>
+          <dt>USD path</dt><dd>/assets/rockA/…v004.usd</dd>
+        </dl>
+      </div>
+
+      <div class="sect">
+        <h4>Version history · compare</h4>
+        <div class="vrow"><span class="cb k"></span><span class="vtag">v004</span><div class="vc"><div>Final scatter pass</div><div class="va">Juan Bovio · 2026-06-29</div></div><span class="vlatest">latest</span></div>
+        <div class="vrow"><span class="cb k"></span><span class="vtag">v003</span><div class="vc"><div>UV repack</div><div class="va">Juan Bovio · 2026-06-29</div></div></div>
+        <div class="vrow"><span class="cb"></span><span class="vtag">v002</span><div class="vc"><div>Bevel fix</div><div class="va">Juan Bovio · 2026-06-29</div></div></div>
+        <div class="vrow"><span class="cb"></span><span class="vtag">v001</span><div class="vc"><div>Initial publish</div><div class="va">Juan Bovio · 2026-06-29</div></div></div>
+        <div class="cmpbar"><button class="cmpbtn">Compare v003 ↔ v004 ▸</button></div>
+      </div>
+    </div>
+    <div class="dactions">
+      <button class="primary">⟲ Reference in Maya</button>
+      <div class="secrow"><button class="secbtn">↓ Import copy</button><button class="secbtn">⧉ Copy path</button></div>
+      <div class="hint">Sent to the local bridge · target: shot_010_anim.ma</div>
+    </div>
+  </aside>
+</div>
+
+</body>
+</html>

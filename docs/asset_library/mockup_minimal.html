@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Asset Library — minimal proposal</title>
+<style>
+  :root{
+    --bg:#0f1013;--panel:#15161a;--card:#1a1b20;--line:#26272d;
+    --txt:#f2f3f5;--txt2:#8b8e98;--txt3:#5c5f6a;
+    --accent:#ff9d3c;--ok:#58c48c;--wip:#5b9bd5;--rev:#f0b429;
+    --ui:'Inter','Segoe UI',system-ui,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--txt);font-family:var(--ui);font-size:13.5px;height:100vh;display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+  .mono{font-family:var(--mono)}
+
+  /* ---- header: one clean row ---- */
+  header{display:flex;align-items:center;gap:22px;padding:18px 28px 0}
+  .brand{font-size:16px;font-weight:700;letter-spacing:-.02em}
+  .brand em{color:var(--accent);font-style:normal}
+  .search{flex:1;max-width:640px;position:relative}
+  .search input{width:100%;height:42px;border-radius:21px;border:none;background:var(--panel);color:var(--txt);padding:0 46px 0 44px;font:inherit;font-size:14px;outline:none}
+  .search input::placeholder{color:var(--txt3)}
+  .search .ic{position:absolute;left:17px;top:12px;color:var(--txt3);font-size:15px}
+  .search kbd{position:absolute;right:16px;top:12px;font-family:var(--mono);font-size:10px;color:var(--txt3);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .host{margin-left:auto;display:flex;align-items:center;gap:9px;background:var(--panel);border-radius:21px;height:42px;padding:0 18px}
+  .host .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .host b{font-size:13px}.host span{color:var(--txt2);font-size:11.5px;font-family:var(--mono)}
+
+  /* ---- filter chips row ---- */
+  .filters{display:flex;align-items:center;gap:10px;padding:16px 28px 14px;flex-wrap:wrap}
+  .chip{display:flex;align-items:center;gap:7px;height:32px;padding:0 15px;border-radius:16px;background:var(--panel);color:var(--txt2);font-size:12.5px;cursor:pointer;border:1px solid transparent}
+  .chip:hover{color:var(--txt)}
+  .chip.on{background:var(--accent);color:#211303;font-weight:600}
+  .chip.dd::after{content:"▾";font-size:9px;opacity:.7}
+  .chip .n{font-family:var(--mono);font-size:10.5px;opacity:.65}
+  .sep{width:1px;height:20px;background:var(--line)}
+  .active-tok{display:flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 14px;border-radius:16px;border:1px solid var(--accent);color:var(--accent);font-size:12.5px}
+  .active-tok .x{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .active-tok .x:hover{background:rgba(255,157,60,.15)}
+  .meta-count{margin-left:auto;color:var(--txt3);font-size:12px}
+
+  /* ---- grid: thumbnails are the hero ---- */
+  .gridwrap{flex:1;overflow-y:auto;padding:6px 28px 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+  .card{position:relative;border-radius:14px;overflow:hidden;background:var(--card);cursor:pointer;transition:transform .15s}
+  .card:hover{transform:translateY(-3px)}
+  .thumb{aspect-ratio:1/1;position:relative;display:flex;align-items:center;justify-content:center}
+  .thumb .ph{color:var(--txt3);font-size:26px}
+  .foot{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(8,9,11,.88) 55%)}
+  .foot .nm{font-weight:600;font-size:13.5px}
+  .foot .in{display:flex;justify-content:space-between;margin-top:2px;font-size:11px;color:var(--txt2)}
+  .ver{position:absolute;top:10px;left:10px;font-family:var(--mono);font-size:10px;background:rgba(8,9,11,.72);padding:3px 8px;border-radius:10px;backdrop-filter:blur(4px)}
+  .st{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 3px rgba(8,9,11,.5)}
+  .hover-act{position:absolute;inset:auto 10px 52px 10px;display:flex;gap:8px;opacity:0;transform:translateY(6px);transition:.16s}
+  .card:hover .hover-act{opacity:1;transform:none}
+  .hbtn{flex:1;height:34px;border:none;border-radius:10px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px)}
+  .hbtn.p{background:var(--accent);color:#211303}
+  .hbtn.s{background:rgba(20,21,26,.82);color:var(--txt)}
+
+  /* ---- detail: centered modal, not a drawer ---- */
+  .scrim{position:fixed;inset:0;background:rgba(5,6,8,.62);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;z-index:50}
+  .modal{width:860px;max-width:94vw;max-height:88vh;background:var(--panel);border-radius:20px;display:flex;overflow:hidden}
+  .m-left{flex:1.1;background:linear-gradient(135deg,#2f5246,#1d3329);position:relative;min-height:480px}
+  .m-left .badge{position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:11px;background:rgba(8,9,11,.7);border-radius:10px;padding:4px 10px}
+  .m-left .scrub{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+  .m-left .scrub i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+  .m-left .scrub i.on{background:var(--accent)}
+  .m-right{flex:1;padding:26px 26px 20px;display:flex;flex-direction:column;min-width:0}
+  .m-right h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  .m-sub{color:var(--txt2);font-size:12.5px;margin-top:5px}
+  .m-sec{margin-top:20px}
+  .m-sec h5{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:8px;font-weight:600}
+  .m-kv{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;color:var(--txt2)}
+  .m-kv b{color:var(--txt);font-weight:500;font-family:var(--mono);font-size:11.5px}
+  .vpills{display:flex;gap:7px;flex-wrap:wrap}
+  .vpill{font-family:var(--mono);font-size:11px;padding:5px 12px;border-radius:12px;background:var(--card);color:var(--txt2);cursor:pointer;border:1px solid transparent}
+  .vpill.cur{border-color:var(--accent);color:var(--accent)}
+  .tree-min{font-size:12.5px;color:var(--txt2)}
+  .tree-min .r{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .tree-min .r:hover{background:var(--card)}
+  .tree-min .r b{color:var(--txt);font-weight:500}
+  .tree-min .r .get{margin-left:auto;font-size:11px;color:var(--accent);border:none;background:none;cursor:pointer}
+  .m-actions{margin-top:auto;padding-top:18px;display:flex;gap:10px}
+  .abtn{flex:1;height:44px;border:none;border-radius:12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .abtn.p{background:var(--accent);color:#211303}
+  .abtn.s{background:var(--card);color:var(--txt)}
+  .m-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(8,9,11,.6);color:var(--txt2);font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Stage<em>.</em></div>
+  <div class="search"><span class="ic">⌕</span><input placeholder="Search assets…  try tag:hero or author:juan"><kbd>/</kbd></div>
+  <div class="host"><span class="dot"></span><div><b>Maya 2025</b><br><span>shot_010_anim.ma</span></div></div>
+</header>
+
+<div class="filters">
+  <div class="chip dd">Library <span class="n">1</span></div>
+  <div class="chip dd">Project <span class="n">1</span></div>
+  <div class="chip dd">Type</div>
+  <div class="chip dd">Status</div>
+  <span class="sep"></span>
+  <div class="chip on">★ Favorites</div>
+  <div class="chip">◷ Recent</div>
+  <span class="sep"></span>
+  <div class="active-tok">steamroller <span class="x">×</span></div>
+  <div class="active-tok">Pipeline Test Project <span class="x">×</span></div>
+  <div class="meta-count">101 assets · sorted by most recent</div>
+</div>
+
+<div class="gridwrap">
+  <div class="grid">
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#2f5246,#1d3329)"></div>
+      <span class="ver">v006</span><span class="st" style="background:var(--ok)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock000</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#33415e,#1c2438)"></div>
+      <span class="ver">v005</span><span class="st" style="background:var(--rev)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock001</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#5b3a5e,#33203a)"></div>
+      <span class="ver">v004</span><span class="st" style="background:var(--ok)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">rockA</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#5e4a2f,#38290f)"></div>
+      <span class="ver">v003</span><span class="st" style="background:var(--wip)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock002</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb"><span class="ph">▣</span></div>
+      <span class="ver">v002</span><span class="st" style="background:var(--ok)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock003</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#2f4a5e,#152736)"></div>
+      <span class="ver">v006</span><span class="st" style="background:var(--ok)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock004</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb" style="background:linear-gradient(135deg,#4a2f5e,#241238)"></div>
+      <span class="ver">v001</span><span class="st" style="background:var(--wip)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock005</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+    <div class="card">
+      <div class="thumb"><span class="ph">▣</span></div>
+      <span class="ver">v004</span><span class="st" style="background:var(--rev)"></span>
+      <div class="hover-act"><button class="hbtn p">Reference</button><button class="hbtn s">Import</button></div>
+      <div class="foot"><div class="nm">mock006</div><div class="in"><span>prop</span><span>steamroller</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- detail modal (shown for the mockup) -->
+<div class="scrim">
+  <div class="modal" style="position:relative">
+    <button class="m-close">✕</button>
+    <div class="m-left">
+      <span class="badge">v006 · turntable</span>
+      <div class="scrub"><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="m-right">
+      <h2>mock000</h2>
+      <div class="m-sub">prop · steamroller · Pipeline Test Project</div>
+
+      <div class="m-sec">
+        <h5>Versions</h5>
+        <div class="vpills">
+          <span class="vpill cur">v006</span><span class="vpill">v005</span><span class="vpill">v004</span>
+          <span class="vpill">v003</span><span class="vpill">v002</span><span class="vpill">v001</span>
+        </div>
+      </div>
+
+      <div class="m-sec">
+        <h5>Contents · v006</h5>
+        <div class="tree-min">
+          <div class="r"><span>◈</span><b>default</b> · assembled <button class="get">get path</button></div>
+          <div class="r"><span>▸</span>model · <b>hero</b> <small>v1</small></div>
+          <div class="r"><span>▸</span>model · <b>proxy</b> <small>v1</small></div>
+          <div class="r"><span>▸</span>look · <b>default</b> <small>v5 · 5 variants</small></div>
+        </div>
+      </div>
+
+      <div class="m-sec">
+        <h5>Details</h5>
+        <div class="m-kv"><span>Author</span><b>Juan Bovio</b></div>
+        <div class="m-kv"><span>Updated</span><b>2026-07-01</b></div>
+        <div class="m-kv"><span>USD path</span><b>…/mock000_default_v006.usd</b></div>
+      </div>
+
+      <div class="m-actions">
+        <button class="abtn p">Reference in Maya</button>
+        <button class="abtn s">Import copy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

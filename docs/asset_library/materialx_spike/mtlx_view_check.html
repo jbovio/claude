@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaterialX view check</title>
+<!--
+  The Asset Library's MaterialX view module (web/js/mtlx_view.js) with the
+  VENDORED three.js (web/vendor/three), the same import map as
+  asset-library.html. For qtwebengine_check.py (Maya). Served by serve.py (/web/).
+    ?glb=<url>&mtlx=<url>[&mtlx=<url>...]&assign=<json [{prim, material, mtlx}]>
+  window.SPIKE = {ok, info, error, importmap}
+-->
+<script type="importmap">
+{ "imports": {
+    "three": "/web/vendor/three/build/three.webgpu.js",
+    "three/webgpu": "/web/vendor/three/build/three.webgpu.js",
+    "three/tsl": "/web/vendor/three/build/three.tsl.js",
+    "three/addons/": "/web/vendor/three/examples/jsm/"
+} }
+</script>
+<style>
+  html, body { margin:0; height:100%; background:#1c1c1c; color:#e6e6e6; font:12px Arial, sans-serif; }
+  #view { position:fixed; inset:0; }
+  #st { position:fixed; top:8px; left:8px; background:#000a; padding:6px 8px; border-radius:6px; z-index:5; }
+</style>
+</head>
+<body>
+<div id="view"></div><div id="st">starting</div>
+<script>
+  window.SPIKE = { ok: false, importmap: !!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap')) };
+  window.addEventListener('error', e => { window.SPIKE.error = String(e.message); });
+</script>
+<script type="module">
+  const p = new URLSearchParams(location.search), st = document.getElementById('st');
+  try {
+    const { mount } = await import('/web/js/mtlx_view.js');
+    const view = await mount(document.getElementById('view'), {
+      glb: p.get('glb'),
+      materials: p.getAll('mtlx').map(mtlx => ({ mtlx })),
+      assignments: p.get('assign') ? JSON.parse(p.get('assign')) : null,
+      onStatus: t => { st.textContent = t; },
+    });
+    window.SPIKE = { ...window.SPIKE, ok: true, info: view.info };
+  } catch (e) {
+    window.SPIKE = { ...window.SPIKE, ok: false, error: String(e && e.stack || e) };
+    st.textContent = 'failed: ' + e;
+  }
+</script>
+</body>
+</html>

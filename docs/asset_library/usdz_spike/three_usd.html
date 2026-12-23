@@ -1,0 +1,107 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>USDZ spike: three.js USDLoader</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #2b2b2b; color: #ddd; font: 12px/1.4 monospace; }
+  canvas { display: block; }
+  #info { position: fixed; left: 8px; top: 8px; background: rgba(0,0,0,.6); padding: 6px 8px; white-space: pre; max-width: 60vw; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="info">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { USDLoader } from 'three/addons/loaders/USDLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const q = new URLSearchParams(location.search);
+const file = q.get('file') || 'out/olivia_flat.usdz';
+const variants = Object.fromEntries((q.get('variants') || '').split(',').filter(Boolean).map(s => s.split(':')));
+const info = document.getElementById('info');
+const log = (s) => { info.textContent += '\n' + s; };
+const result = window.__result = { file, ua: navigator.userAgent, errors: [], warnings: [] };
+const oe = console.error, ow = console.warn;
+console.error = (...a) => { result.errors.push(a.map(String).join(' ')); oe(...a); };
+console.warn = (...a) => { result.warnings.push(a.map(String).join(' ')); ow(...a); };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(devicePixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x3a3a3a);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.001, 1000);
+const controls = new OrbitControls(camera, renderer.domElement);
+
+info.textContent = `${file}\nvariants ${JSON.stringify(variants)}\ncrossOriginIsolated ${self.crossOriginIsolated}`;
+const t0 = performance.now();
+try {
+  let root;
+  if (file.endsWith('.glb')) {
+    root = (await new GLTFLoader().loadAsync(file)).scene;
+  } else {
+    // r186 parse() takes no variant selections: the authored selections are used
+    root = await new USDLoader().loadAsync(file);
+  }
+  result.loadMs = Math.round(performance.now() - t0);
+  scene.add(root);
+  let meshes = 0, tris = 0, mats = new Set(), maps = 0, noMat = 0;
+  const names = [];
+  root.traverse(o => {
+    if (o.isMesh) {
+      meshes++; names.push(o.name);
+      const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+        mats.add(m); if (m.map) maps++;
+      });
+      if (!o.material || o.material.name === '') noMat++;
+    }
+  });
+  Object.assign(result, { meshes, tris: Math.round(tris), materials: mats.size, withBaseColorMap: maps, meshNames: names.slice(0, 40),
+    materialNames: [...mats].map(m => `${m.type}:${m.name}`) });
+  const box = new THREE.Box3().setFromObject(root);
+  const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+  result.bboxSize = size.toArray().map(v => +v.toFixed(3));
+  const r = size.length() / 2 || 1;
+  camera.position.copy(center).add(new THREE.Vector3(r * 1.2, r * 0.6, r * 1.8));
+  camera.near = r / 100; camera.far = r * 100; camera.updateProjectionMatrix();
+  controls.target.copy(center); controls.update();
+  renderer.render(scene, camera);
+  result.firstFrameMs = Math.round(performance.now() - t0);
+  log(`load ${result.loadMs} ms, first frame ${result.firstFrameMs} ms`);
+  log(`meshes ${meshes}, tris ${result.tris}, materials ${mats.size}, with map ${maps}`);
+  log(`bbox ${result.bboxSize.join(' x ')}`);
+  log(`warnings ${result.warnings.length}, errors ${result.errors.length}`);
+} catch (e) {
+  result.fatal = String(e && e.stack || e);
+  log('FAILED: ' + e);
+}
+result.done = true;
+// shape read by docs/materialx_spike/qtwebengine_check.py
+window.SPIKE = { ok: !result.fatal, loadMs: result.loadMs, error: result.fatal || null,
+  errors: result.errors.length ? result.errors : null, revision: THREE.REVISION,
+  info: { firstFrameMs: result.firstFrameMs, meshes: result.meshes, tris: result.tris,
+          withMap: result.withBaseColorMap, bbox: result.bboxSize,
+          warnings: result.warnings.filter(w => !w.includes('X4122')).slice(0, 5) } };
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+function parseWithVariants(loader, buf, sel) {
+  // minimal: monkeypatch the composer selection via loader internals (r186 parse builds a USDComposer)
+  return loader.parse(buf, sel);
+}
+</script>
+</body>
+</html>

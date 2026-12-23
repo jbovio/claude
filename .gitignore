@@ -1,0 +1,8 @@
+# Nunca subir credenciales ni entornos
+.credentials.json
+*.env
+.env*
+*.jsonl
+settings.local.json
+__pycache__/
+*.pyc

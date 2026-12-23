@@ -1,0 +1,29 @@
+# Asset_Library — context archive
+
+Snapshot (2026-12-23) of the Claude context accumulated while building the Steamroller
+asset database (api_database / client_database) and the asset_library web UI.
+It is a **copy**: the live code and docs stay in `D:\steamroller_pipeline\packages\steamroller\`.
+If something here disagrees with the live repo, the repo wins.
+
+## Layout
+
+- `CLAUDE_md/steamroller_packages_CLAUDE.md` — main project guide (copy of
+  `D:\steamroller_pipeline\packages\steamroller\CLAUDE.md`). Read this first.
+- `CLAUDE_md/Steamroller_code_CLAUDE.md` — guide for `OneDrive\Documents\Steamroller_code`.
+- `memory/` — Claude auto-memory, one folder per original project:
+  - `steamroller_code/` — newest (Aug–Dec 2026): workflow rules, test harness, Nextcloud, assemblies scope.
+  - `srs_database/` — SRS database overview, schema/migrations, shot/sequence tracks, USD tools.
+  - `jbovio_claude/` — oldest (Jun–Aug 2026): design history of each branch (look, light, rig, motion, assemblies...).
+  Each folder has a `MEMORY.md` index. Older entries may be stale (e.g. "pending migration").
+- `docs/` — copies of the official docs:
+  - `api_database/` (from `api_database/docs`, incl. `ops/` guides)
+  - `asset_library/` (from `asset_library/9.9.99_dev/docs`)
+  - `client_database/` (from `client_database/9.9.99_dev/docs`)
+
+## Key working rules (from memory)
+
+- Never run migrations/Docker against the real DB: hand the user the SQL/commands.
+- psql SQL for the user: one-line, no `--` comments.
+- Commit messages without the Claude Co-Authored-By line.
+- Steamroller sources are CRLF; official docs are in English.
+- Asset DB never uses Blue Sky; legacy Qt asset library is obsolete.

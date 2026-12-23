@@ -1,0 +1,2 @@
+# Guardar los archivos tal cual (sin convertir CRLF/LF); evita corromper binarios y .data de MaterialX
+* -text

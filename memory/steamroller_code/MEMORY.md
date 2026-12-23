@@ -1,0 +1,15 @@
+- [User runs DB migrations manually](user-runs-db-migrations-manually.md) — write the SQL, never execute against the real asset database
+- [Steamroller local DB test harness](steamroller-local-db-test-harness.md) — throwaway PG18 cluster + local API + cube examples for end-to-end checks
+- [Asset-database code location + CLAUDE.md](steamroller-packages-claude-md.md) — code is in D:\steamroller_pipeline rez packages; project guide at packages/steamroller/CLAUDE.md
+- [Steamroller sources are CRLF](steamroller-sources-are-crlf.md) — multi-line perl/sed edits miss; use Edit or one-line sed
+- [Pipeline library disk + sandbox DB access](pipeline-library-disk-and-db-access.md) — pipeline root = D:/Nextcloud/pipeline; read asset_sandbox via psycopg; pxr + mayapy available
+- [Windows Bash tool quirks](windows-bash-tool-quirks.md) — long heredocs fail (use Write), python is the Store stub, sandbox needs API_AUTH_ENABLED=1 outside rez
+- [Asset DB does not use Blue Sky](asset-db-no-blue-sky.md) — SG→project_user sync lives in the asset-DB stack, never via Blue Sky
+- [Asset-DB docs are English, ops guides in docs/ops](asset-db-ops-docs-english.md) — official doc language English; operations guides indexed in api_database/docs/ops/README.md with status + open questions
+- [Legacy Qt asset library: ignore](legacy-qt-asset-library-ignore.md) — Steamroller_code/streamroller.tools.assetLibrary is obsolete; use rez asset_library (web UI)
+- [Paste-safe SQL for psql](psql-paste-one-line-sql.md) — user pastes SQL as one line; -- comments eat COMMIT, give comment-free one-liners
+- [autocrlf corrupts MaterialX .data](asset-library-autocrlf-corrupts-materialx-data.md) — branch switch breaks official MaterialX view ("no nodedef"); restore bytes + binary attr
+- [asset_library in built-in browser](asset-library-test-in-builtin-browser.md) — run the real UI vs sandbox without a DCC; Maya QtWebEngine JS cache gotcha
+- [Assemblies scope decisions](assemblies-scope-decisions.md) — no artist publish tool, previews by hand for dev only, no server previews
+- [Commit messages without co-author](commit-messages-no-coauthor.md) — omit the Claude Co-Authored-By line (office uses Copilot)
+- [Nextcloud download plan decisions](nextcloud-download-plan-decisions.md) — Nextcloud = source, on-demand download only, client_nextcloud owned by another dev (no edits), VFS mode on this PC
